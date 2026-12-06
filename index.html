@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Computational Complexity &amp; Teori Bahasa dan Otomata</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand m">O(n)</a>
+      <nav id="nav-menu" aria-label="Navigasi Utama">
+        <a href="#s1">Pengantar</a>
+        <a href="#s2">Pengukuran</a>
+        <a href="#s3">Otomata</a>
+        <a href="#s4">P &amp; NP</a>
+        <a href="#s5">Glosarium &amp; Kuis</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="th" aria-label="Ganti tema" title="Ganti tema">◐</button>
+        <button id="menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Computational Complexity &amp; Teori Bahasa dan Otomata</h1>
+      <p>Belajar interaktif: dari menghitung biaya sebuah algoritma hingga batas apa yang bisa dikomputasi.</p>
+    </div>
+
+    <section id="s1">
+      <h2><span>01</span> Apa itu Computational Complexity?</h2>
+      <div class="card">
+        <p><b>Kompleksitas komputasi</b> (<i>computational complexity</i>) adalah ukuran seberapa banyak sumber daya—terutama waktu dan memori—yang dibutuhkan komputer untuk menyelesaikan suatu tugas seiring bertambah besarnya jumlah data (<i>input</i>). Konsep ini tidak mengukur kecepatan komputer dalam satuan detik (karena komputer baru tentu lebih cepat daripada ponsel lama), melainkan menghitung seberapa cepat jumlah langkah kerja membengkak ketika datanya diperbanyak.</p>
+        <p>Analogi paling mudah adalah mencari satu lembar kuitansi di dalam kardus. Jika isi kardus hanya 5 lembar, cara apa pun terasa instan. Namun, jika isi kardus bertambah menjadi 10.000 lembar, cara Anda mencari akan sangat menentukan apakah pekerjaan itu selesai dalam 10 detik atau 3 jam.</p>
+        <p>Dua sumber daya utama yang diukur meliputi:</p>
+        <ul>
+          <li>
+            <b>Waktu:</b> Berapa banyak langkah dasar yang dijalankan.<br>
+            <i>Contoh:</i> Mencari sebuah nama di daftar acak memerlukan pengecekan satu per satu dari awal hingga ketemu (maksimal sebanyak <b>n</b> langkah).
+          </li>
+          <li>
+            <b>Ruang:</b> Berapa banyak memori tambahan yang dipakai selama proses berjalan.<br>
+            <i>Contoh:</i> Membuat salinan seluruh daftar ke wadah baru membutuhkan memori tambahan sebesar <b>n</b>, sedangkan sekadar mencari angka terbesar cukup memakai satu variabel penampung.
+          </li>
+        </ul>
+      </div>
+      <div class="analogy-wrap" id="analogy-box">
+        <div class="an-header">
+          <h3>6 Tingkatan Kompleksitas dari Paling Gesit hingga Paling Berat</h3>
+          <p>Pilih salah satu tingkatan di bawah untuk memahami cara kerjanya beserta analogi nyata dalam kehidupan sehari-hari.</p>
+        </div>
+
+        <div class="an-tabs" id="an-tabs" role="tablist" aria-label="Pilih kelas kompleksitas"></div>
+        <div class="an-card" id="an-card"></div>
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2><span>02</span> Cara Mengukur Computational Complexity</h2>
+
+      <!-- Subbagian A: Empat Langkah Mengukur Kompleksitas Waktu -->
+      <div class="m-block">
+        <div class="m-block-head">
+          <span class="m-kicker">Time Complexity</span>
+          <h3>Empat Langkah Mengukur Kompleksitas Waktu</h3>
+          <p>Untuk mengukur seberapa banyak langkah kerja sebuah algoritma, ikuti empat tahapan berurutan berikut:</p>
+        </div>
+
+        <div class="m-grid-2">
+          <!-- Langkah 1 -->
+          <article class="m-step-card">
+            <div class="m-step-top">
+              <span class="m-step-badge m">Langkah 1</span>
+              <span class="m-step-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              </span>
+            </div>
+            <h4>Tentukan variabel ukuran input (<span class="m">n</span>)</h4>
+            <p>Identifikasi bagian data yang jumlahnya bisa membesar. Huruf <b class="m">n</b> mewakili ukuran data masukan tersebut—misalnya jumlah nama di dalam daftar kontak, jumlah halaman dalam buku, atau panjang karakter dalam sebuah kalimat.</p>
+            <div class="m-pills">
+              <span class="m-pill">Daftar kontak</span>
+              <span class="m-pill">Halaman buku</span>
+              <span class="m-pill">Panjang kalimat</span>
+            </div>
+          </article>
+
+          <!-- Langkah 2 -->
+          <article class="m-step-card">
+            <div class="m-step-top">
+              <span class="m-step-badge m">Langkah 2</span>
+              <span class="m-step-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </span>
+            </div>
+            <h4>Hitung jumlah operasi dasar baris demi baris</h4>
+            <p>Hitung setiap instruksi sederhana (mengisi variabel, membandingkan dua angka, atau menjumlahkan nilai) sebagai <b>1 langkah</b>. Perhatikan struktur perulangan (<i>loop</i>) karena di sanalah langkah kerja berlipat ganda:</p>
+            <div class="m-loop-grid">
+              <button type="button" class="m-loop-btn active" id="loop-btn-seq" data-loop="seq">
+                <span class="m-loop-tag">Berurutan (atas-bawah)</span>
+                <strong class="m">n + n = 2n</strong>
+                <small>Dijumlahkan (n=10 → 20)</small>
+              </button>
+              <button type="button" class="m-loop-btn" id="loop-btn-nest" data-loop="nest">
+                <span class="m-loop-tag">Bersarang (loop di dalam loop)</span>
+                <strong class="m">n × n = n²</strong>
+                <small>Dikalikan (n=10 → 100)</small>
+              </button>
+            </div>
+          </article>
+
+          <!-- Langkah 3 -->
+          <article class="m-step-card">
+            <div class="m-step-top">
+              <span class="m-step-badge m">Langkah 3</span>
+              <span class="m-step-ico warn" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+            </div>
+            <h4>Fokus pada skenario terburuk (<i>Worst-Case</i>)</h4>
+            <p>Selalu asumsikan kondisi paling sial. Jika Anda mencari sebuah nama di dalam daftar berisi <b class="m">n</b> orang, anggaplah nama tersebut berada di urutan paling terakhir atau bahkan tidak ada sama sekali.</p>
+            <div class="m-note-box">
+              <b>Mengapa?</b> Pengukuran skenario terburuk memberikan jaminan batas waktu maksimal agar program tidak pernah melebihi ekspektasi.
+            </div>
+          </article>
+
+          <!-- Langkah 4 -->
+          <article class="m-step-card">
+            <div class="m-step-top">
+              <span class="m-step-badge m">Langkah 4</span>
+              <span class="m-step-ico teal" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </span>
+            </div>
+            <h4>Sederhanakan rumus menggunakan dua aturan Big-O</h4>
+            <ul class="m-rules">
+              <li><b>Buang angka pengali (konstanta):</b> Angka di depan variabel diabaikan karena tidak mengubah pola grafik pertumbuhan (<code class="m">3n²</code> menjadi <code class="m">n²</code>).</li>
+              <li><b>Ambil suku paling dominan:</b> Saat data mencapai jutaan, suku berpangkat tertinggi mendominasi total waktu (<code class="m">n² + 5n + 2</code> cukup ditulis <code class="m">O(n²)</code>).</li>
+            </ul>
+            <div class="m-simp-box">
+              <div>
+                <span id="simplify-stage-label">Rumus Awal:</span>
+                <strong class="m" id="simplify-formula">T(n) = 3n² + 5n + 2</strong>
+              </div>
+              <button type="button" class="p" id="simplify-btn">Terapkan Aturan 1</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Subbagian B: Contoh Perhitungan Nyata pada Kode Sederhana -->
+      <div class="m-block">
+        <div class="m-block-head">
+          <span class="m-kicker">Contoh Perhitungan Nyata</span>
+          <h3>Menghitung Kompleksitas pada Kode Sederhana</h3>
+          <p>Bayangkan kita memiliki program kecil untuk mengecek apakah ada nama yang kembar (duplikat) di dalam sebuah daftar tamu berisi <b class="m">n</b> orang, sambil menghitung total tamu. Klik bagian perhitungan di kanan untuk menyorot baris kodenya:</p>
+        </div>
+
+        <div class="m-code-layout">
+          <!-- Panel Kode -->
+          <div class="m-code-panel">
+            <div class="m-code-head">
+              <span class="m">cek_duplikat.py</span>
+              <span>Klik kartu di kanan untuk sorot baris</span>
+            </div>
+
+            <pre class="m-code-pre"><code><div class="m-code-line"><span class="kw">def</span> <span class="fn">cek_duplikat</span>(daftar_tamu):</div><div class="m-code-line" data-grp="const">  total_tamu = <span class="num">0</span>                <span class="cm"># Baris 1: 1 langkah</span></div><div class="m-code-line" data-grp="const">  ada_kembar = <span class="bool">False</span>            <span class="cm"># Baris 2: 1 langkah</span></div><div class="m-code-line cm">
+  # Perulangan Pertama (Tunggal)</div><div class="m-code-line" data-grp="single">  <span class="kw">for</span> tamu <span class="kw">in</span> daftar_tamu:      <span class="cm"># Baris 3: berjalan n kali</span></div><div class="m-code-line" data-grp="single">    total_tamu = total_tamu + <span class="num">1</span> <span class="cm"># Baris 4: berjalan n kali</span></div><div class="m-code-line cm">
+  # Perulangan Kedua (Bersarang)</div><div class="m-code-line" data-grp="nested">  <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(daftar_tamu)):     <span class="cm"># Baris 5: berjalan n kali</span></div><div class="m-code-line" data-grp="nested">    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(daftar_tamu)):   <span class="cm"># Baris 6: berjalan n kali untuk setiap i</span></div><div class="m-code-line" data-grp="nested">      <span class="kw">if</span> daftar_tamu[i] == daftar_tamu[j]:
+        ada_kembar = <span class="bool">True</span>               <span class="cm"># Baris 7: berjalan n * n kali</span></div><div class="m-code-line" data-grp="const" style="margin-top:6px">  <span class="kw">return</span> ada_kembar             <span class="cm"># Baris 8: 1 langkah</span></div></code></pre>
+
+            <div class="m-code-total">
+              <span>Persamaan Total:</span>
+              <strong class="m">T(n) = n² + 2n + 3</strong>
+            </div>
+            <p class="m-code-note">
+              <strong>Catatan:</strong> Contoh kode Python di atas mengandung kekeliruan logika/sintaks jika dijalankan secara langsung (misalnya saat <code>i == j</code>, program membandingkan elemen dengan dirinya sendiri), tetapi sengaja disusun seperti ini untuk mempermudah pemahaman cara menghitung jumlah langkah operasi.
+            </p>
+          </div>
+
+          <!-- Panel Rincian Perhitungan & Penyederhanaan -->
+          <div class="m-calc-col">
+            <div class="card" style="margin:0">
+              <h4 style="margin:0 0 10px">Hitung Tiap Bagian:</h4>
+              <div class="m-part-list" id="m-part-list">
+                <button type="button" class="m-part-btn" data-grp="const">
+                  <span>Baris 1, 2, dan 8 dieksekusi sekali</span>
+                  <strong class="m" style="color:var(--ac2)">1+1+1 = 3</strong>
+                </button>
+                <button type="button" class="m-part-btn" data-grp="single">
+                  <span>Perulangan pertama (Baris 3–4)</span>
+                  <strong class="m" style="color:var(--ac)">2n langkah</strong>
+                </button>
+                <button type="button" class="m-part-btn" data-grp="nested">
+                  <span>Perulangan kedua (Baris 5–7)</span>
+                  <strong class="m" style="color:#d97706">n × n = n²</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="card m-proof-card" style="margin:0">
+              <div>
+                <div class="m-proof-top">
+                  <h4 style="margin:0">Terapkan Aturan Big-O</h4>
+                  <div class="m-proof-btns" id="proof-btns">
+                    <button type="button" data-n="100">n=100</button>
+                    <button type="button" class="active" data-n="1000">n=1.000</button>
+                  </div>
+                </div>
+
+                <div class="m-proof-grid">
+                  <div class="m-proof-box">
+                    <span>Suku n²</span>
+                    <strong class="m" id="proof-n2">1.000.000</strong>
+                  </div>
+                  <div class="m-proof-box">
+                    <span>Suku 2n + 3</span>
+                    <strong class="m" id="proof-rest">2.003</strong>
+                  </div>
+                </div>
+
+                <p class="m-proof-cap" id="proof-caption">
+                  Jika jumlah tamu <b class="m">n = 1.000</b>, maka <b class="m">n² = 1.000.000</b>, sedangkan <b class="m">2n + 3</b> hanyalah <b class="m">2.003</b> (kurang dari 0,2% dari total beban kerja). Suku <b class="m">2n + 3</b> dibuang karena kalah dominan oleh <b class="m">n²</b>.
+                </p>
+              </div>
+
+              <div class="m-final-bar">
+                <span>Hasil Akhir:</span>
+                <strong class="m">O(n²)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subbagian C: Cara Mengukur Kompleksitas Ruang (Space Complexity) -->
+      <div class="m-block">
+        <div class="m-space-head">
+          <div class="m-block-head" style="margin:0">
+            <span class="m-kicker" style="color:var(--ac2)">Space Complexity</span>
+            <h3>Cara Mengukur Kompleksitas Ruang</h3>
+            <p>Serupa dengan kompleksitas waktu, tetapi yang dihitung adalah <b>jumlah slot memori baru yang dipesan program selama bekerja</b> (tidak termasuk memori untuk menyimpan data input aslinya):</p>
+          </div>
+
+          <div class="m-scale-toggle" id="space-toggle">
+            <button type="button" class="active" data-scale="10">10 Orang</button>
+            <button type="button" data-scale="10000000">10 Juta Orang</button>
+          </div>
+        </div>
+
+        <div class="m-grid-2">
+          <!-- Ruang Konstan O(1) -->
+          <article class="m-space-card">
+            <div class="m-space-top">
+              <div>
+                <h4>Ruang Konstan</h4>
+                <span class="m" style="color:var(--ac2);font-weight:700">O(1)</span>
+              </div>
+              <span class="m-space-ico teal" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              </span>
+            </div>
+            <p>Algoritma hanya membuat beberapa variabel pembantu tunggal (seperti <code class="m">total_tamu = 0</code> atau <code class="m">ada_kembar = False</code>). Mau daftar tamunya berisi 10 orang atau 10 juta orang, variabel pembantu yang dibuat tetap hanya dua buah.</p>
+            <div class="m-space-foot">
+              <span>Slot Memori Tambahan:</span>
+              <strong class="m" id="space-o1-val" style="color:var(--ac2)">2 slot (Tetap)</strong>
+            </div>
+          </article>
+
+          <!-- Ruang Linear O(n) -->
+          <article class="m-space-card">
+            <div class="m-space-top">
+              <div>
+                <h4>Ruang Linear</h4>
+                <span class="m" style="color:var(--ac);font-weight:700">O(n)</span>
+              </div>
+              <span class="m-space-ico blue" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </span>
+            </div>
+            <p>Algoritma membuat wadah baru (seperti <i>array</i> atau daftar cadangan) yang ukurannya ikut membesar mengikuti jumlah input <b class="m">n</b>. Misalnya, menyalin seluruh isi <code class="m">daftar_tamu</code> ke dalam daftar baru bernama <code class="m">tamu_cadangan</code> membutuhkan memori tambahan sebesar <b class="m">O(n)</b>.</p>
+            <div class="m-space-foot">
+              <span>Slot Memori Tambahan:</span>
+              <strong class="m" id="space-on-val" style="color:var(--ac)">10 slot</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Grafik Pertumbuhan Interaktif (Tetap dipertahankan) -->
+      <div class="card" style="margin-top:26px">
+        <h3>Grafik Pertumbuhan Interaktif</h3>
+        <label>Nilai n: <b id="nv" class="m">10</b><input type="range" id="nr" min="1" max="30" value="10"></label>
+        <canvas id="cv"></canvas>
+        <div class="sc"><table id="ct"></table></div>
+        <p class="fb">Sumbu vertikal berskala logaritmik agar semua kurva terlihat. Perhatikan O(2ⁿ) yang melesat meninggalkan yang lain.</p>
+      </div>
+    </section>
+
+    <section id="s3">
+      <h2><span>03</span> Kaitan dengan Teori Bahasa dan Otomata</h2>
+
+      <!-- Pengantar: Dua Pilar Ilmu Komputer Teoretis -->
+      <div class="tbo-block">
+        <div class="tbo-head">
+          <span class="tbo-kicker">Ilmu Komputer Teoretis</span>
+          <h3>Teori Bahasa & Otomata hingga Kompleksitas Komputasi</h3>
+          <p>Teori Bahasa dan Otomata (TBO) dan Kompleksitas Komputasi (<i>Computational Complexity</i>) adalah dua pilar berurutan dalam Ilmu Komputer Teoretis (<i>Theoretical Computer Science</i>):</p>
+        </div>
+
+        <div class="tbo-grid-2">
+          <article class="tbo-card">
+            <div class="tbo-card-top">
+              <div>
+                <h4>Pilar 1: TBO</h4>
+                <span class="m tbo-sub-teal">Computability (Keterkomputasian)</span>
+              </div>
+              <span class="tbo-ico teal" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              </span>
+            </div>
+            <p>Fokus menjawab pertanyaan: <b>“Apa saja masalah yang dapat diselesaikan oleh mesin, dan struktur memori minimal apa yang dibutuhkan?”</b></p>
+          </article>
+
+          <article class="tbo-card">
+            <div class="tbo-card-top">
+              <div>
+                <h4>Pilar 2: Kompleksitas Komputasi</h4>
+                <span class="m tbo-sub-blue">Tractability (Kelayakan Praktis)</span>
+              </div>
+              <span class="tbo-ico blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              </span>
+            </div>
+            <p>Melangkah lebih jauh dengan menjawab: <b>“Dari masalah yang bisa diselesaikan tersebut, seberapa hemat sumber daya waktu dan ruang yang diperlukan agar solusinya praktis dijalankan?”</b></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Diagram Interaktif Hierarki Chomsky -->
+      <div class="card tbo-chomsky-wrap">
+        <div class="tbo-chomsky-grid">
+          <!-- Kiri: Diagram SVG Interaktif -->
+          <div class="tbo-chomsky-left">
+            <div class="tbo-chomsky-bar">
+              <span>Klik lapisan diagram untuk melihat detailnya</span>
+              <b class="m">Hierarki Chomsky</b>
+            </div>
+
+            <div class="tbo-svg-box">
+              <svg viewBox="0 0 650 345" width="100%" role="img" aria-label="Diagram Interaktif Hierarki Chomsky">
+                <!-- Header Kolom -->
+                <text x="155" y="22" text-anchor="middle" class="ch-txt ch-hdr">Grammars & Languages</text>
+                <text x="410" y="22" text-anchor="middle" class="ch-txt ch-hdr">Automata (Machines)</text>
+
+                <!-- Type-0 Outer Ellipse -->
+                <ellipse id="ch-ring-0" class="ch-ring ch-r0" cx="280" cy="184" rx="260" ry="140" data-ch="0"/>
+                <text x="180" y="76" text-anchor="middle" class="ch-txt ch-lbl">Type-0: Recursively Enumerable</text>
+                <text x="382" y="76" text-anchor="middle" class="ch-txt ch-lbl">Turing Machine (TM)</text>
+
+                <!-- Type-1 Ellipse -->
+                <ellipse id="ch-ring-1" class="ch-ring ch-r1" cx="280" cy="196" rx="215" ry="110" data-ch="1"/>
+                <text x="188" y="115" text-anchor="middle" class="ch-txt ch-lbl">Type-1: Context-Sensitive</text>
+                <text x="378" y="115" text-anchor="middle" class="ch-txt ch-lbl">Linear Bounded Automata (LBA)</text>
+
+                <!-- Type-2 Ellipse -->
+                <ellipse id="ch-ring-2" class="ch-ring ch-r2" cx="280" cy="208" rx="170" ry="82" data-ch="2"/>
+                <text x="195" y="157" text-anchor="middle" class="ch-txt ch-lbl">Type-2: Context-Free</text>
+                <text x="366" y="157" text-anchor="middle" class="ch-txt ch-lbl">Pushdown Automata (PDA)</text>
+
+                <!-- Type-3 Innermost Ellipse -->
+                <ellipse id="ch-ring-3" class="ch-ring ch-r3" cx="280" cy="226" rx="125" ry="50" data-ch="3"/>
+                <text x="215" y="230" text-anchor="middle" class="ch-txt ch-lbl">Type-3: Regular</text>
+                <text x="348" y="230" text-anchor="middle" class="ch-txt ch-lbl">Finite Automata (FA)</text>
+
+                <!-- Panah Vertikal di Sisi Kanan -->
+                <line x1="572" y1="318" x2="572" y2="52" class="ch-arrow-line"/>
+                <polygon points="572,38 564,56 580,56" class="ch-arrow-head"/>
+                <text x="596" y="182" text-anchor="middle" class="ch-txt ch-side-b" transform="rotate(-90 596 182)">Increasing Expressive Power</text>
+                <text x="613" y="182" text-anchor="middle" class="ch-txt ch-side-m" transform="rotate(-90 613 182)">Decreasing Generative Constraints</text>
+                <text x="630" y="182" text-anchor="middle" class="ch-side-a" transform="rotate(-90 630 182)">Increasing Computational Complexity</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Kanan: Penjelasan & Inspector Lapisan Terpilih -->
+          <div class="tbo-chomsky-right">
+            <h4 class="tbo-chomsky-title">Membaca Diagram Hierarki Chomsky</h4>
+            <p class="tbo-chomsky-desc">
+              Semakin keluar lapisan mesin dari inti hijau (<b style="color:var(--ac2)">Type-3: Regular</b>) menuju lapisan terluar (<b>Type-0: Recursively Enumerable</b>), semakin longgar batasan memorinya. Panah di sisi kanan menegaskan bahwa peningkatan daya ekspresi bahasa (<i>increasing expressive power</i>) berbanding lurus dengan meningkatnya kompleksitas komputasi (<i>increasing computational complexity</i>).
+            </p>
+
+            <div class="tbo-inspector" id="chomsky-inspector">
+              <div class="tbo-insp-top">
+                <span class="tbo-insp-badge m" id="chomsky-type-badge">Type-3: Regular</span>
+                <span class="tbo-insp-comp m" id="chomsky-complexity-badge">O(1) Ruang · O(n) Waktu</span>
+              </div>
+              <h5 id="chomsky-machine">Finite Automata (FA)</h5>
+              <p id="chomsky-desc">Tidak memiliki memori tambahan di luar state saat ini dan hanya membaca string satu kali dari kiri ke kanan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empat Jembatan Utama antara TBO dan Kompleksitas Komputasi -->
+      <div class="tbo-block">
+        <div class="tbo-head">
+          <span class="tbo-kicker">Empat Jembatan Utama</span>
+          <h3>Menghubungkan TBO dan Kompleksitas Komputasi</h3>
+        </div>
+
+        <div class="tbo-bridges">
+          <!-- Jembatan 1: Mesin Turing sebagai Alat Ukur Formal -->
+          <article class="card tbo-bridge-split" style="margin:0">
+            <div class="tbo-bridge-info">
+              <div class="tbo-bridge-title">
+                <span class="tbo-badge m">Jembatan 1</span>
+                <h4>Mesin Turing sebagai Alat Ukur Formal</h4>
+              </div>
+              <p>Dalam analisis algoritma sehari-hari, kita sering menghitung jumlah baris kode atau perulangan pada bahasa pemrograman seperti Python atau C++. Namun, cara tersebut tidak cukup presisi untuk teori formal karena sangat dipengaruhi oleh sintaksis bahasa dan arsitektur perangkat keras.</p>
+              <p>TBO membangun model komputasi abstrak secara bertahap—mulai dari <i>Finite Automata</i> hingga mencapai <b>Mesin Turing (Turing Machine)</b>, yang menurut <b>Tesis Church-Turing</b> mampu mensimulasikan logika komputer modern mana pun. Kompleksitas komputasi meminjam Mesin Turing sebagai tolok ukur matematis yang mutlak:</p>
+
+              <div class="tbo-subgrid-2">
+                <div class="tbo-mini-box">
+                  <strong style="color:var(--ac)">Kompleksitas Waktu</strong>
+                  <p>Diukur dari banyaknya langkah transisi state (fungsi transisi <span class="m">δ</span>) yang dijalankan Mesin Turing sebelum mencapai state terima (<i>accept</i>) atau tolak (<i>reject</i>).</p>
+                </div>
+                <div class="tbo-mini-box">
+                  <strong style="color:var(--ac2)">Kompleksitas Ruang</strong>
+                  <p>Diukur dari banyaknya sel pita (<i>tape cells</i>) unik yang dikunjungi oleh kepala baca/tulis (<i>read/write head</i>) selama komputasi berlangsung.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulator Pita Mesin Turing -->
+            <div class="tbo-widget">
+              <div class="tbo-widget-top">
+                <b>Simulator Pita Mesin Turing</b>
+                <span class="tbo-badge m" id="tm-state-badge">state: q₀</span>
+              </div>
+
+              <div class="tbo-tm-tape" id="tm-tape"></div>
+
+              <div class="tbo-subgrid-2">
+                <div class="tbo-stat-box">
+                  <span>Transisi (δ)</span>
+                  <strong class="m" id="tm-steps" style="color:var(--ac)">0 langkah</strong>
+                </div>
+                <div class="tbo-stat-box">
+                  <span>Sel Pita Unik</span>
+                  <strong class="m" id="tm-cells" style="color:var(--ac2)">1 sel</strong>
+                </div>
+              </div>
+
+              <div class="tbo-widget-actions">
+                <button type="button" class="p" id="tm-step-btn" style="flex:1">Jalankan 1 Langkah (δ)</button>
+                <button type="button" id="tm-reset-btn" aria-label="Reset Mesin Turing">Reset</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Jembatan 2: Masalah Keputusan Dimodelkan sebagai Bahasa Formal -->
+          <article class="card tbo-bridge-split" style="margin:0">
+            <div class="tbo-bridge-info">
+              <div class="tbo-bridge-title">
+                <span class="tbo-badge m">Jembatan 2</span>
+                <h4>Masalah Keputusan Dimodelkan sebagai Bahasa Formal</h4>
+              </div>
+              <p>Di dalam TBO, seluruh persoalan komputasi dirumuskan sebagai pengenalan bahasa formal (<i>language recognition</i>): diberikan sebuah alfabet <span class="m">Σ</span> dan bahasa <span class="m">L ⊆ Σ*</span>, apakah string masukan <span class="m">w</span> merupakan anggota dari bahasa <span class="m">L</span> (<b class="m" style="color:var(--ac)">w ∈ L</b>)?</p>
+              <p>Teori kompleksitas mewarisi kerangka kerja ini sepenuhnya. Kelas-kelas kompleksitas populer seperti <span class="m">P</span>, <span class="m">NP</span>, <span class="m">PSPACE</span>, dan <span class="m">EXPTIME</span> secara formal bukanlah kumpulan program, melainkan himpunan bahasa formal yang bersifat <i>decidable</i> oleh Mesin Turing dalam batas waktu atau sel pita tertentu.</p>
+            </div>
+
+            <div class="tbo-widget">
+              <strong style="color:var(--ac2);font-size:14px">Contoh Pengkodean Masalah:</strong>
+              <p style="margin:0;font-size:13.5px;color:var(--mu)">Masalah mencari apakah sebuah graf memiliki jalur terpendek di bawah jarak <span class="m">k</span> dikodekan menjadi sebuah string <b class="m">w</b>, lalu diuji apakah:</p>
+              <div class="tbo-formula-box m">w ∈ L<sub>jalur-pendek</sub></div>
+              <div class="tbo-chip-row">
+                <span class="tbo-chip m">P</span>
+                <span class="tbo-chip m">NP</span>
+                <span class="tbo-chip m">PSPACE</span>
+                <span class="tbo-chip m">EXPTIME</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Jembatan 3: Batasan Memori Otomata Menentukan Batas Waktu dan Ruang -->
+          <div class="tbo-bridge-group">
+            <div class="tbo-bridge-info">
+              <div class="tbo-bridge-title">
+                <span class="tbo-badge m">Jembatan 3</span>
+                <h4>Batasan Memori Otomata Menentukan Batas Waktu dan Ruang</h4>
+              </div>
+              <p>Setiap tingkatan otomata pada Hierarki Chomsky membatasi cara mesin mengakses memori. Batasan fisik tersebut secara otomatis mengunci kelas kompleksitasnya:</p>
+            </div>
+
+            <div class="tbo-grid-2">
+              <article class="tbo-card">
+                <div class="tbo-level-top">
+                  <span class="tbo-lvl-tag teal m">Type-3 — Regular</span>
+                  <span class="m" style="font-size:12px;color:var(--ac2);font-weight:600">Ruang O(1) · Waktu O(n)</span>
+                </div>
+                <h5>Finite Automata (FA)</h5>
+                <p>Mesin ini tidak memiliki memori tambahan di luar <i>state</i> saat ini dan hanya membaca string masukan satu kali dari kiri ke kanan. Karena tidak pernah mundur atau menyimpan data ke pita, kompleksitas ruangnya selalu konstan <span class="m">O(1)</span> dan kompleksitas waktunya linear <span class="m">O(n)</span> terhadap panjang string <span class="m">n</span>.</p>
+              </article>
+
+              <article class="tbo-card">
+                <div class="tbo-level-top">
+                  <span class="tbo-lvl-tag blue m">Type-2 — Context-Free</span>
+                  <span class="m" style="font-size:12px;color:var(--ac);font-weight:600">Waktu O(n³) · Kelas P</span>
+                </div>
+                <h5>Pushdown Automata (PDA)</h5>
+                <p>Mesin diberi tambahan memori tumpukan (<i>stack</i>) berprinsip LIFO (<i>Last-In, First-Out</i>). Untuk menguji apakah suatu string sesuai dengan tata bahasa bebas konteks (<i>Context-Free Grammar</i>), algoritma pemrograman dinamis seperti <b>algoritma CYK</b> membutuhkan waktu <span class="m">O(n³)</span>. Artinya, seluruh bahasa Context-Free masuk ke dalam kelas waktu polinomial (<b class="m" style="color:var(--ac)">P</b>).</p>
+              </article>
+
+              <article class="tbo-card">
+                <div class="tbo-level-top">
+                  <span class="tbo-lvl-tag rose m">Type-1 — Context-Sensitive</span>
+                  <span class="m" style="font-size:12px;color:#e11d48;font-weight:600">NSPACE(n) ⊆ PSPACE</span>
+                </div>
+                <h5>Linear Bounded Automata (LBA)</h5>
+                <p>LBA adalah Mesin Turing Non-Deterministik yang panjang pitanya dibatasi secara linear terhadap panjang string masukan (<span class="m">c · n</span> sel). Secara langsung, kelas bahasa ini ekuivalen dengan kelas kompleksitas ruang <span class="m">NSPACE(n)</span>, yang berada di dalam <b class="m" style="color:#e11d48">PSPACE</b> (<i>Polynomial Space</i>).</p>
+              </article>
+
+              <article class="tbo-card">
+                <div class="tbo-level-top">
+                  <span class="tbo-lvl-tag slate m">Type-0 — Recursively Enumerable</span>
+                  <span class="m" style="font-size:12px;color:var(--mu);font-weight:600">P, NP, PSPACE, EXPTIME</span>
+                </div>
+                <h5>Turing Machine (TM)</h5>
+                <p>Mesin memiliki pita tak terbatas. Di titik inilah TBO dan Kompleksitas Komputasi membagi tugas: TBO memisahkan masalah yang bisa diputuskan (<i>decidable</i>) dari yang mustahil diputuskan (<i>undecidable</i>, seperti <i>Halting Problem</i>), sedangkan Kompleksitas Komputasi membedah masalah yang <i>decidable</i> ke dalam hirarki efisiensi (<span class="m">P, NP, PSPACE, EXPTIME</span>).</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Jembatan 4: Determinisme vs. Non-Determinisme (Dari NFA hingga P vs. NP) -->
+          <article class="card tbo-bridge-split" style="margin:0">
+            <div class="tbo-bridge-info">
+              <div class="tbo-bridge-title">
+                <span class="tbo-badge m">Jembatan 4</span>
+                <h4>Determinisme vs. Non-Determinisme (Dari NFA hingga P vs. NP)</h4>
+              </div>
+              <p>Konsep non-determinisme—kemampuan mesin untuk bercabang ke banyak kemungkinan <i>state</i> secara bersamaan—pertama kali diperkenalkan dalam TBO dan menjadi inti persoalan terbesar di ilmu komputer:</p>
+              <ul class="tbo-bullets">
+                <li>Di TBO, kita membuktikan bahwa <i>Nondeterministic Finite Automata</i> (<b>NFA</b>) memiliki daya ekspresi yang setara dengan <i>Deterministic Finite Automata</i> (<b>DFA</b>). Namun, mengonversi NFA dengan <span class="m">k</span> state menjadi DFA melalui metode <i>subset construction</i> dapat memicu ledakan jumlah state secara eksponensial hingga <b class="m" style="color:var(--ac)">2<sup>k</sup></b>.</li>
+                <li>Kompleksitas komputasi membawa pertanyaan yang sama ke tingkat Mesin Turing: kita tahu Mesin Turing Non-Deterministik (<b>NTM</b>) dan Mesin Turing Deterministik (<b>DTM</b>) mampu menyelesaikan himpunan masalah yang sama, tetapi seberapa besar selisih kecepatannya?</li>
+                <li>Pertanyaan terbuka <b style="color:var(--ac)">P vs. NP</b> pada hakikatnya menanyakan apakah setiap bahasa yang dapat diputuskan dalam waktu polinomial oleh NTM (<span class="m">NP</span>) juga dapat diputuskan dalam waktu polinomial oleh DTM (<span class="m">P</span>), ataukah meniadakan non-determinisme selalu memaksa terjadinya ledakan waktu eksponensial.</li>
+              </ul>
+            </div>
+
+            <!-- Kalkulator Ledakan Konversi NFA -> DFA -->
+            <div class="tbo-widget">
+              <div class="tbo-widget-top">
+                <b>Ledakan Konversi NFA → DFA</b>
+                <span class="m" id="k-badge" style="color:var(--ac);font-weight:700">k = 5 state</span>
+              </div>
+
+              <div class="tbo-slider-row">
+                <span class="m">1</span>
+                <input id="k-slider" type="range" min="1" max="20" value="5" aria-label="Jumlah state NFA k">
+                <span class="m">20</span>
+              </div>
+
+              <div class="tbo-subgrid-2">
+                <div class="tbo-stat-box">
+                  <span>State NFA (k)</span>
+                  <strong class="m" id="nfa-val" style="color:var(--ac2)">5</strong>
+                </div>
+                <div class="tbo-stat-box danger">
+                  <span>Maks. State DFA (2<sup>k</sup>)</span>
+                  <strong class="m" id="dfa-val">32</strong>
+                </div>
+              </div>
+
+              <div class="tbo-open-q">
+                <span>Pertanyaan Terbuka:</span>
+                <strong class="m">P = NP ?</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+<!-- =========================================================
+     BAGIAN 04: KELAS P, NP, NP-COMPLETE, DAN NP-HARD
+     ========================================================= -->
+<section id="s4">
+  <h2><span>04</span> Kelas P, NP, NP-Complete, dan NP-Hard</h2>
+
+  <div class="pnp-head">
+    <span class="pnp-kicker">Klasifikasi Masalah Komputasi</span>
+    <p>
+      Pengelompokan masalah komputasi berdasarkan tingkat kesulitan untuk <strong>menyelesaikan</strong> maupun <strong>memverifikasi</strong> jawabannya. Secara formal, kelas <strong>P</strong>, <strong>NP</strong>, dan <strong>NP-Complete</strong> berfokus pada masalah keputusan (<em>decision problems</em>)—yaitu persoalan yang jawabannya hanya berupa <strong>“Ya”</strong> atau <strong>“Tidak”</strong>.
+    </p>
+  </div>
+
+  <div class="pnp-wrap">
+    <!-- 3 Fondasi Utama: Polinomial, Eksponensial, Masalah Keputusan -->
+    <div class="pnp-grid-3">
+      <article class="pnp-card">
+        <div class="pnp-card-head">
+          <div>
+            <h3>Waktu Polinomial</h3>
+            <span class="m pnp-sub-teal">O(nᵏ) · Tractable</span>
+          </div>
+          <span class="pnp-ico teal" aria-hidden="true">⚡</span>
+        </div>
+        <p>
+          Tolok ukur efisiensi di mana <code class="m">n</code> adalah ukuran input dan <code class="m">k</code> adalah konstanta seperti <code class="m">O(n)</code>, <code class="m">O(n²)</code>, atau <code class="m">O(n³)</code>. Masalah yang dapat ditangani dalam waktu polinomial dianggap efisien dan layak dijalankan secara praktis (<em>tractable</em>).
+        </p>
+      </article>
+
+      <article class="pnp-card">
+        <div class="pnp-card-head">
+          <div>
+            <h3>Waktu Eksponensial</h3>
+            <span class="m pnp-sub-rose">O(2ⁿ) · Intractable</span>
+          </div>
+          <span class="pnp-ico rose" aria-hidden="true">📈</span>
+        </div>
+        <p>
+          Masalah yang membutuhkan waktu eksponensial <code class="m">O(2ⁿ)</code> dianggap tidak efisien untuk skala data besar (<em>intractable</em>) karena jumlah langkahnya meledak seiring bertambahnya ukuran input.
+        </p>
+      </article>
+
+      <article class="pnp-card">
+        <div class="pnp-card-head">
+          <div>
+            <h3>Masalah Keputusan</h3>
+            <span class="m pnp-sub-blue">Decision Problems</span>
+          </div>
+          <span class="pnp-ico blue" aria-hidden="true">⚖️</span>
+        </div>
+        <p>
+          Persoalan komputasi dengan keluaran biner <strong>“Ya”</strong> atau <strong>“Tidak”</strong>. Standarisasi ini memungkinkan ilmuwan komputer membandingkan tingkat kesulitan antar masalah secara matematis.
+        </p>
+      </article>
+    </div>
+
+    <!-- Sub-bagian 4.1: Peta Interaktif Kelas Kompleksitas -->
+    <div id="peta-kelas" class="pnp-panel pnp-venn-layout">
+      <div class="pnp-venn-left">
+        <div class="pnp-toolbar">
+          <span class="pnp-hint">Klik wilayah diagram untuk inspeksi detail kelas</span>
+          <div class="pnp-seg" role="group" aria-label="Skenario P vs NP">
+            <button id="btn-pneqnp" type="button" class="active">Asumsi P ≠ NP</button>
+            <button id="btn-peqnp" type="button">Jika P = NP</button>
+          </div>
+        </div>
+
+        <div class="pnp-svg-box">
+          <svg id="venn-svg" viewBox="0 0 600 340" role="img" aria-label="Diagram Relasi Kelas P, NP, NP-Complete, dan NP-Hard">
+            <!-- Skenario P != NP -->
+            <g id="world-neq">
+              <!-- NP-Hard -->
+              <ellipse id="shape-nphard-full" class="venn-zone venn-nph" data-cls="nphard" cx="300" cy="128" rx="195" ry="102"></ellipse>
+              <text x="300" y="64" text-anchor="middle" class="venn-lbl venn-lbl-nph">NP-Hard</text>
+              <text x="300" y="84" text-anchor="middle" class="venn-sub">Termasuk masalah optimasi & Halting Problem (di luar NP)</text>
+
+              <!-- NP -->
+              <ellipse id="shape-np" class="venn-zone venn-np" data-cls="np" cx="300" cy="222" rx="195" ry="100"></ellipse>
+              <text x="148" y="232" text-anchor="middle" class="venn-lbl venn-lbl-np">NP</text>
+              <text x="148" y="248" text-anchor="middle" class="venn-sub">Mudah diverifikasi</text>
+
+              <!-- NP-Complete (NP ∩ NP-Hard) -->
+              <path id="shape-npc" class="venn-zone venn-npc" data-cls="npc" d="M 135 175 Q 300 118 465 175 Q 300 232 135 175 Z"></path>
+              <text x="300" y="172" text-anchor="middle" class="venn-lbl venn-lbl-npc">NP-Complete (NP ∩ NP-Hard)</text>
+              <text x="300" y="190" text-anchor="middle" class="venn-sub">Masalah tersulit di dalam NP</text>
+
+              <!-- Kelas P (P ⊆ NP) -->
+              <ellipse id="shape-p" class="venn-zone venn-p" data-cls="p" cx="300" cy="264" rx="115" ry="44"></ellipse>
+              <text x="300" y="261" text-anchor="middle" class="venn-lbl venn-lbl-p">Kelas P (P ⊆ NP)</text>
+              <text x="300" y="279" text-anchor="middle" class="venn-lbl-p-sub">Mudah diselesaikan (O(nᵏ))</text>
+            </g>
+
+            <!-- Skenario P == NP -->
+            <g id="world-eq" hidden>
+              <ellipse class="venn-zone venn-nph" data-cls="nphard" cx="300" cy="128" rx="195" ry="102"></ellipse>
+              <text x="300" y="64" text-anchor="middle" class="venn-lbl venn-lbl-nph">NP-Hard (di luar NP)</text>
+              <text x="300" y="84" text-anchor="middle" class="venn-sub">Halting Problem tetap undecidable</text>
+
+              <ellipse class="venn-zone venn-p" data-cls="npc" cx="300" cy="222" rx="185" ry="96"></ellipse>
+              <text x="300" y="198" text-anchor="middle" class="venn-lbl venn-lbl-p" style="font-size:15.5px">P = NP = NP-Complete</text>
+              <text x="300" y="220" text-anchor="middle" class="venn-lbl-p-sub">Seluruh masalah di NP dapat diselesaikan dalam waktu polinomial</text>
+              <text x="300" y="242" text-anchor="middle" class="venn-mono">Efek Domino: 1 NPC di P → Semua NP di P</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Panel Inspektor Kanan -->
+      <div class="pnp-venn-right">
+        <h3>Inspektor Kelas Kompleksitas</h3>
+        <p class="pnp-muted">
+          Setiap himpunan menunjukkan batas kemampuan algoritma deterministik dalam menyelesaikan atau memverifikasi solusi.
+        </p>
+
+        <div class="pnp-inspector-box">
+          <div class="pnp-inspector-top">
+            <span id="cls-badge" class="pnp-badge teal">Kelas P</span>
+            <span id="cls-tag" class="m pnp-sub-teal">Mudah Diselesaikan</span>
+          </div>
+          <h4 id="cls-title">Polynomial Time — O(nᵏ)</h4>
+          <p id="cls-desc">
+            Berisi seluruh masalah keputusan yang dapat diselesaikan oleh komputer deterministik standar (Mesin Turing Deterministik) dalam waktu polinomial. Karena mudah diselesaikan, otomatis mudah diverifikasi (P ⊆ NP).
+          </p>
+          <div class="pnp-inspector-foot">
+            <strong>Contoh Utama:</strong>
+            <span id="cls-examples">Merge Sort O(n log n), Algoritma Dijkstra, Uji Bilangan Prima</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-bagian 4.2: Kelas P dan NP (Menyelesaikan vs. Memverifikasi) -->
+    <div id="p-dan-np" class="pnp-subsec">
+      <div class="pnp-subsec-head">
+        <h3>Kelas P dan NP: Menyelesaikan vs. Memverifikasi</h3>
+        <p>
+          Perbedaan paling mendasar antara kelas P dan NP terletak pada perbandingan antara <strong>mencari solusi dari nol</strong> dan <strong>memeriksa kebenaran sebuah jawaban yang sudah diberikan</strong>.
+        </p>
+      </div>
+
+      <div class="pnp-grid-2">
+        <!-- Kartu Kelas P -->
+        <article class="pnp-card">
+          <div class="pnp-card-head">
+            <div>
+              <span class="m pnp-sub-teal">Polynomial Time · O(nᵏ)</span>
+              <h4>Kelas P — Mudah Diselesaikan</h4>
+            </div>
+            <span class="pnp-ico teal" aria-hidden="true">✔</span>
+          </div>
+          <p>
+            Kelas P berisi seluruh masalah keputusan yang dapat diselesaikan oleh komputer deterministik standar (Mesin Turing Deterministik) dalam waktu polinomial <code class="m">O(nᵏ)</code>. Artinya, terdapat algoritma yang mampu menemukan jawaban <strong>“Ya”</strong> atau <strong>“Tidak”</strong> dengan cepat.
+          </p>
+          <div class="pnp-box-inner mt-auto">
+            <strong>Contoh Masalah di Kelas P:</strong>
+            <ul class="pnp-list">
+              <li><strong>Mengurutkan daftar angka:</strong> Merge Sort memakan waktu <code class="m">O(n log n)</code>.</li>
+              <li><strong>Jalur terpendek pada peta:</strong> Mencari rute antar dua kota menggunakan Algoritma Dijkstra.</li>
+              <li><strong>Uji bilangan prima:</strong> Memeriksa apakah sebuah bilangan merupakan bilangan prima.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Kartu Kelas NP -->
+        <article class="pnp-card">
+          <div class="pnp-card-head">
+            <div>
+              <span class="m pnp-sub-blue">Nondeterministic Polynomial Time</span>
+              <h4>Kelas NP — Mudah Diverifikasi</h4>
+            </div>
+            <span class="pnp-ico blue" aria-hidden="true">🔍</span>
+          </div>
+
+          <div class="pnp-callout-warn">
+            <strong>Miskonsepsi umum:</strong> Menganggap NP sebagai singkatan dari <em>Non-Polynomial</em>. Secara formal, NP berarti <strong>Nondeterministic Polynomial Time</strong>: himpunan masalah keputusan yang dapat diselesaikan dalam waktu polinomial oleh Mesin Turing Non-Deterministik (mesin abstrak yang mampu bercabang menebak semua kemungkinan jalur secara bersamaan).
+          </div>
+
+          <p>
+            Dalam komputasi nyata, definisi tersebut ekuivalen dengan: sebuah masalah berada di dalam NP jika kebenaran jawabannya (“Ya”) dapat <strong>diverifikasi dalam waktu polinomial</strong> oleh komputer biasa, asalkan diberikan sebuah <strong>bukti pendukung (<em>certificate</em>)</strong>.
+          </p>
+
+          <div class="pnp-box-inner pnp-subset-bar mt-auto">
+            <span>Setiap masalah yang dapat diselesaikan dalam waktu polinomial otomatis dapat diverifikasi (cukup selesaikan ulang dan cocokkan hasilnya):</span>
+            <strong class="m pnp-formula-lg">P ⊆ NP</strong>
+          </div>
+        </article>
+      </div>
+
+      <!-- Lab Interaktif Verifikasi NP: Sudoku & Pemfaktoran -->
+      <div class="pnp-panel">
+        <div class="pnp-lab-head">
+          <div>
+            <span class="m pnp-sub-blue">Lab Verifikasi NP · Bukti Pendukung (Certificate)</span>
+            <h4>Simulasi: Mencari dari Nol vs. Memverifikasi Jawaban</h4>
+          </div>
+          <div class="pnp-seg" role="tablist">
+            <button id="tab-sudoku" type="button" class="active">1. Sudoku n × n</button>
+            <button id="tab-factor" type="button">2. Pemfaktoran Prima</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Sudoku -->
+        <div id="panel-sudoku" class="pnp-lab-body">
+          <div class="pnp-sudoku-wrap">
+            <div id="sudoku-grid" class="pnp-sudoku-grid" aria-label="Papan Sudoku 4x4"></div>
+            <div class="pnp-btn-row">
+              <button id="btn-verify-sudoku" type="button" class="p">Verifikasi Bukti Jawaban O(n²)</button>
+              <button id="btn-reset-sudoku" type="button">Kosongkan Papan</button>
+            </div>
+          </div>
+          <div class="pnp-lab-desc">
+            <p>
+              <strong>Teka-teki Sudoku ukuran n × n:</strong> Mencari solusi Sudoku berukuran raksasa dari kotak kosong membutuhkan waktu yang sangat lama. Namun, jika seseorang memberikan papan Sudoku yang sudah terisi penuh sebagai bukti jawaban (<em>certificate</em>), komputer hanya butuh waktu cepat (<code class="m">O(n²)</code>) untuk memeriksa apakah tidak ada angka kembar di tiap baris, kolom, dan kotak.
+            </p>
+            <div id="sudoku-status" class="pnp-status-bar">
+              <span>Status papan: Kotak kosong — mencari solusi dari nol membutuhkan penelusuran cabang eksponensial.</span>
+              <strong class="m pnp-sub-rose">Belum Terverifikasi</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Pemfaktoran -->
+        <div id="panel-factor" class="pnp-lab-body" hidden>
+          <div class="pnp-factor-box">
+            <div class="pnp-factor-top">
+              <span>Target Bilangan (N)</span>
+              <strong class="m">N = 3233</strong>
+            </div>
+            <div class="pnp-factor-cols">
+              <div class="pnp-factor-cell">
+                <span>Kandidat p</span>
+                <strong id="factor-p" class="m">?</strong>
+              </div>
+              <div class="pnp-factor-cell">
+                <span>Kandidat q</span>
+                <strong id="factor-q" class="m">?</strong>
+              </div>
+            </div>
+            <button id="btn-verify-factor" type="button" class="p">Kalikan Kandidat (53 × 61)</button>
+          </div>
+          <div class="pnp-lab-desc">
+            <p>
+              <strong>Pemfaktoran Bilangan Bulat:</strong> Memecah bilangan 500 digit menjadi dua faktor primanya sangat sulit, tetapi jika diberi dua kandidat angkanya, komputer cukup mengalikannya dalam waktu polinomial untuk membuktikan kebenarannya.
+            </p>
+            <div id="factor-status" class="pnp-status-bar">
+              <span>Klik tombol di samping untuk menguji kecepatan verifikasi perkalian polinomial.</span>
+              <strong class="m">Menunggu Bukti</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-bagian 4.3: Kelas NP-Hard dan NP-Complete -->
+    <div id="nphard-npc" class="pnp-subsec">
+      <div class="pnp-subsec-head">
+        <h3>Kelas NP-Hard dan NP-Complete: Puncak Kesulitan</h3>
+        <p>
+          Untuk membandingkan tingkat kesulitan antar masalah yang belum diketahui algoritma polinomialnya, ilmu komputer menggunakan konsep <strong>reduksi waktu polinomial</strong>.
+        </p>
+      </div>
+
+      <!-- Callout Reduksi Polinomial -->
+      <div class="pnp-panel pnp-reduction-box">
+        <div class="pnp-reduction-badge">
+          <span>Notasi Reduksi Polinomial</span>
+          <strong class="m">A ≤ₚ B</strong>
+          <small>B setidaknya sama sulitnya dengan A</small>
+        </div>
+        <div>
+          <h4>Mekanisme Reduksi Waktu Polinomial</h4>
+          <p>
+            Notasi <code class="m">A ≤ₚ B</code> berarti masalah <strong>A</strong> dapat diterjemahkan menjadi masalah <strong>B</strong> dalam waktu polinomial; dengan kata lain, masalah <strong>B</strong> setidaknya sama sulitnya dengan masalah <strong>A</strong>. Dari mekanisme reduksi inilah lahir dua kelas teratas: <strong>NP-Hard</strong> dan <strong>NP-Complete</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kartu NP-Hard vs NP-Complete -->
+      <div class="pnp-grid-2">
+        <!-- Kartu NP-Hard -->
+        <article class="pnp-card">
+          <div class="pnp-card-head">
+            <div>
+              <span class="m pnp-sub-rose">∀L ∈ NP, L ≤ₚ H</span>
+              <h4>Kelas NP-Hard — Setidaknya Sama Sulitnya dengan Seluruh Masalah di NP</h4>
+            </div>
+            <span class="pnp-ico rose" aria-hidden="true">⚠</span>
+          </div>
+          <p>
+            Sebuah masalah <strong>H</strong> dikategorikan sebagai NP-Hard jika setiap masalah di dalam kelas NP dapat direduksi ke H dalam waktu polinomial. Hal penting yang membedakan NP-Hard adalah: <strong>masalah NP-Hard tidak harus berada di dalam NP</strong>. Masalah ini bahkan tidak wajib berbentuk pertanyaan “Ya/Tidak” (bisa berupa masalah optimasi), dan kebenaran jawabannya belum tentu bisa diverifikasi dengan cepat.
+          </p>
+          <div class="pnp-box-inner mt-auto">
+            <div class="pnp-ex-item">
+              <strong>Contoh: TSP Versi Optimasi</strong>
+              <p>
+                “Carilah urutan rute terpendek untuk mengunjungi 100 kota.” Jika diberi satu usulan rute, Anda tidak bisa memverifikasi dalam waktu polinomial apakah rute itu benar-benar yang paling pendek tanpa membandingkannya dengan seluruh kemungkinan rute lain.
+              </p>
+            </div>
+            <div class="pnp-ex-item pnp-divider-top">
+              <strong class="pnp-sub-rose">Contoh Ekstrem: Halting Problem</strong>
+              <p>
+                Menentukan apakah sembarang program akan berhenti atau terjebak <em>infinite loop</em>. Masalah ini berstatus <strong>NP-Hard</strong> sekaligus <strong>undecidable</strong> (mustahil diselesaikan komputer mana pun), sehingga jelas berada di luar NP.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kartu NP-Complete -->
+        <article class="pnp-card">
+          <div class="pnp-card-head">
+            <div>
+              <span class="m pnp-sub-blue">NP-Complete = NP ∩ NP-Hard</span>
+              <h4>Kelas NP-Complete (NPC) — Masalah Tersulit di Dalam NP</h4>
+            </div>
+            <span class="pnp-ico blue" aria-hidden="true">🧩</span>
+          </div>
+          <p>
+            Kelas NP-Complete merupakan irisan langsung antara kelas NP dan NP-Hard. Sebuah masalah <strong>C</strong> dinyatakan sebagai NP-Complete jika memenuhi dua syarat mutlak sekaligus:
+          </p>
+          <div class="pnp-cond-grid">
+            <div class="pnp-box-inner">
+              <strong class="m pnp-sub-blue">1. C ∈ NP</strong>
+              <p>Solusi yang diusulkan dapat diverifikasi dalam waktu polinomial.</p>
+            </div>
+            <div class="pnp-box-inner">
+              <strong class="m pnp-sub-rose">2. C ∈ NP-Hard</strong>
+              <p>Seluruh masalah di dalam NP dapat direduksi ke C dalam waktu polinomial.</p>
+            </div>
+          </div>
+
+          <!-- Simulator Efek Domino -->
+          <div class="pnp-box-inner mt-auto">
+            <div class="pnp-domino-head">
+              <strong>Simulasi Efek Domino NP-Complete</strong>
+              <button id="domino-btn" type="button" class="p">Pecahkan 1 Masalah NPC (SAT)</button>
+            </div>
+            <p class="pnp-small">
+              Jika di masa depan ditemukan algoritma waktu polinomial untuk satu saja masalah NP-Complete, maka lewat reduksi waktu polinomial, seluruh masalah di dalam NP otomatis dapat diselesaikan dalam waktu polinomial (<code class="m">P = NP</code>).
+            </p>
+            <div id="domino-row" class="pnp-domino-row">
+              <div class="domino-tile m">SAT</div>
+              <div class="domino-tile m">TSP (Dec)</div>
+              <div class="domino-tile m">Knapsack</div>
+              <div class="domino-tile m">Coloring</div>
+              <div class="domino-tile m">Hamilton</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Katalog 5 Contoh Masalah Klasik NP-Complete -->
+      <div class="pnp-panel">
+        <div class="pnp-subsec-head" style="margin-bottom:14px">
+          <span class="m pnp-sub-rose">Katalog Masalah Klasik</span>
+          <h4>5 Contoh Masalah NP-Complete</h4>
+        </div>
+        <div class="pnp-catalog-grid">
+          <div class="pnp-box-inner">
+            <strong>Boolean Satisfiability Problem (SAT)</strong>
+            <p>Masalah NP-Complete pertama yang dibuktikan melalui Teorema Cook-Levin.</p>
+          </div>
+          <div class="pnp-box-inner">
+            <strong>TSP Versi Keputusan</strong>
+            <p>“Apakah ada rute keliling kota dengan total jarak ≤ k?”</p>
+          </div>
+          <div class="pnp-box-inner">
+            <strong>Knapsack Problem (Versi Keputusan)</strong>
+            <p>Menentukan apakah ada kombinasi barang bernilai minimal V dalam batas kapasitas beban W.</p>
+          </div>
+          <div class="pnp-box-inner">
+            <strong>Graph Coloring</strong>
+            <p>Mewarnai simpul graf dengan k warna tanpa warna bertetangga yang sama.</p>
+          </div>
+          <div class="pnp-box-inner pnp-span-2">
+            <strong>Hamiltonian Cycle</strong>
+            <p>Menentukan apakah terdapat lintasan tertutup pada graf yang mengunjungi setiap simpul tepat satu kali sebelum kembali ke titik awal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section id="s5">
+      <h2><span>05</span> Glosarium & Kuis</h2>
+      <div class="card">
+        <dl>
+          <dt>Algoritma CYK (Cocke–Younger–Kasami)</dt>
+          <dd>Algoritma pemrograman dinamis berwaktu <code class="m">O(n³)</code> untuk menguji apakah suatu string sesuai dengan tata bahasa bebas konteks (<i>Context-Free Grammar</i>).</dd>
+
+          <dt>Big-O</dt>
+          <dd>Notasi asimtotik yang menyatakan batas atas laju pertumbuhan waktu atau memori sebuah algoritma terhadap ukuran input <code class="m">n</code> dengan mengabaikan konstanta dan suku non-dominan.</dd>
+
+          <dt>Certificate (Bukti Pendukung)</dt>
+          <dd>Kandidat solusi atau informasi tambahan yang digunakan oleh komputer deterministik untuk memverifikasi kebenaran jawaban “Ya” pada masalah kelas NP dalam waktu polinomial.</dd>
+
+          <dt>Decidable & Undecidable</dt>
+          <dd>Sifat masalah keputusan: <i>decidable</i> berarti tersedia algoritma (Mesin Turing) yang selalu berhenti dan memberi jawaban pasti, sedangkan <i>undecidable</i> berarti mustahil diputuskan oleh algoritma mana pun.</dd>
+
+          <dt>Deterministik vs. Non-Deterministik</dt>
+          <dd>Model transisi mesin komputasi; mesin deterministik hanya memiliki satu langkah pasti pada tiap kondisi, sedangkan non-deterministik dapat bercabang mengeksplorasi banyak jalur kemungkinan secara bersamaan.</dd>
+
+          <dt>EXPTIME</dt>
+          <dd>Kelas kompleksitas yang berisi seluruh masalah keputusan yang dapat diselesaikan oleh Mesin Turing Deterministik dalam waktu eksponensial <code class="m">O(2ⁿᵏ)</code>.</dd>
+
+          <dt>Finite Automata (FA)</dt>
+          <dd>Model mesin paling sederhana tanpa memori tambahan di luar <i>state</i> saat ini; mengenali bahasa reguler (<i>Type-3</i>) dengan kompleksitas ruang <code class="m">O(1)</code> dan waktu <code class="m">O(n)</code>.</dd>
+
+          <dt>Halting Problem</dt>
+          <dd>Persoalan menentukan apakah sembarang program akan berhenti atau terjebak perulangan tak terbatas (<i>infinite loop</i>); berstatus <i>undecidable</i> sekaligus termasuk NP-Hard di luar kelas NP.</dd>
+
+          <dt>Hierarki Chomsky</dt>
+          <dd>Empat tingkatan tata bahasa formal dan otomata (Tipe 3: Regular, Tipe 2: Context-Free, Tipe 1: Context-Sensitive, hingga Tipe 0: Recursively Enumerable) dengan daya ekspresi dan kompleksitas yang makin tinggi.</dd>
+
+          <dt>Intractable vs. Tractable</dt>
+          <dd><i>Tractable</i> merujuk pada masalah yang layak dijalankan secara praktis karena memiliki algoritma waktu polinomial <code class="m">O(nᵏ)</code>, sedangkan <i>intractable</i> merujuk pada masalah berwaktu eksponensial <code class="m">O(2ⁿ)</code> yang tidak efisien untuk data besar.</dd>
+
+          <dt>Kelas NP (Nondeterministic Polynomial Time)</dt>
+          <dd>Himpunan masalah keputusan yang kebenaran jawaban “Ya”-nya dapat diverifikasi dalam waktu polinomial oleh komputer biasa apabila diberikan bukti pendukung (<i>certificate</i>).</dd>
+
+          <dt>Kelas NP-Complete (NPC)</dt>
+          <dd>Irisan antara kelas NP dan NP-Hard (<code class="m">NP ∩ NP-Hard</code>); merupakan masalah tersulit di dalam NP yang memicu efek domino (<code class="m">P = NP</code>) jika salah satunya terpecahkan dalam waktu polinomial.</dd>
+
+          <dt>Kelas NP-Hard</dt>
+          <dd>Kelas masalah yang tingkat kesulitannya minimal setara dengan seluruh masalah di dalam NP; tidak harus berada di dalam NP dan dapat berupa masalah optimasi maupun <i>undecidable</i>.</dd>
+
+          <dt>Kelas P (Polynomial Time)</dt>
+          <dd>Himpunan masalah keputusan yang dapat diselesaikan secara efisien oleh Mesin Turing Deterministik dalam waktu polinomial <code class="m">O(nᵏ)</code>; merupakan himpunan bagian dari NP (<code class="m">P ⊆ NP</code>).</dd>
+
+          <dt>Kompleksitas Komputasi (Computational Complexity)</dt>
+          <dd>Cabang ilmu komputer teoretis yang mengukur kebutuhan sumber daya waktu dan ruang sebuah algoritma seiring bertambah besarnya ukuran input <code class="m">n</code>.</dd>
+
+          <dt>Kompleksitas Ruang (Space Complexity)</dt>
+          <dd>Jumlah slot memori tambahan yang dipesan dan digunakan program selama proses komputasi berlangsung, di luar memori penyimpanan data input aslinya.</dd>
+
+          <dt>Kompleksitas Waktu (Time Complexity)</dt>
+          <dd>Banyaknya langkah operasi dasar atau transisi <i>state</i> yang dijalankan algoritma hingga selesai sebagai fungsi dari ukuran input <code class="m">n</code>.</dd>
+
+          <dt>Linear Bounded Automata (LBA)</dt>
+          <dd>Mesin Turing Non-Deterministik dengan panjang pita memori dibatasi secara linear terhadap panjang input (<code class="m">c · n</code>); mengenali bahasa peka konteks (<i>Type-1</i>) dan setara dengan kelas ruang <code class="m">NSPACE(n)</code>.</dd>
+
+          <dt>Masalah Keputusan (Decision Problem)</dt>
+          <dd>Persoalan komputasi dengan keluaran biner berupa “Ya” atau “Tidak” yang menjadi standar formal untuk membandingkan tingkat kesulitan antar masalah.</dd>
+
+          <dt>Mesin Turing (Turing Machine)</dt>
+          <dd>Model komputasi abstrak berpita memori tak terbatas yang menjadi tolok ukur formal untuk mendefinisikan keterkomputasian (<i>computability</i>) serta kompleksitas waktu dan ruang.</dd>
+
+          <dt>PSPACE (Polynomial Space)</dt>
+          <dd>Kelas kompleksitas yang mencakup seluruh masalah keputusan yang dapat diselesaikan oleh Mesin Turing dalam batas penggunaan sel pita (memori) polinomial.</dd>
+
+          <dt>Pushdown Automata (PDA)</dt>
+          <dd>Otomata yang dilengkapi memori tumpukan (<i>stack</i>) berprinsip LIFO (<i>Last-In, First-Out</i>) untuk mengenali bahasa bebas konteks (<i>Type-2</i>) seperti pola <code class="m">aⁿbⁿ</code>.</dd>
+
+          <dt>Reduksi Waktu Polinomial (A ≤ₚ B)</dt>
+          <dd>Mekanisme menerjemahkan masalah A menjadi masalah B dalam waktu polinomial untuk membuktikan bahwa masalah B setidaknya sama sulitnya dengan masalah A.</dd>
+
+          <dt>SAT (Boolean Satisfiability Problem)</dt>
+          <dd>Masalah menentukan apakah terdapat kombinasi nilai benar/salah yang membuat suatu ekspresi logika Boolean bernilai benar; masalah NP-Complete pertama yang dibuktikan melalui Teorema Cook-Levin.</dd>
+
+          <dt>Skenario Terburuk (Worst-Case Scenario)</dt>
+          <dd>Kondisi data masukan paling tidak menguntungkan yang memaksa algoritma menempuh jumlah langkah maksimal, dijadikan acuan batas atas jaminan performa program.</dd>
+
+          <dt>Teorema Cook-Levin</dt>
+          <dd>Teorema fundamental yang pertama kali membuktikan bahwa <i>Boolean Satisfiability Problem</i> (SAT) bersifat NP-Complete sehingga menjadi fondasi pembuktian reduksi masalah NP-Complete lainnya.</dd>
+
+          <dt>Tesis Church-Turing</dt>
+          <dd>Prinsip dasar ilmu komputer yang menyatakan bahwa setiap fungsi yang dapat dihitung secara algoritmik oleh komputer modern mana pun dapat disimulasikan oleh Mesin Turing.</dd>
+        </dl>
+      </div>
+      <div class="card" id="qz"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
